@@ -6,8 +6,6 @@
    - Go to the [GitHub Release page](https://github.com/o0cynix0o/SABnzbPPS/releases/tag/PostProcess).
    - Download the latest version.
    
-2. After downloading and extracting the ZIP, locate the **App** folder inside the extracted project files.
-
 4. You don't need to install HandBrake for Windows, but you may choose to install it if you want to adjust or view preset settings using the HandBrake GUI. You can download it from the [HandBrake for Windows page](https://handbrake.fr/downloads.php).
 
 5. The **Presets** folder inside the project includes the required HandBrake presets for processing video files. You can modify these presets if needed by importing them into HandBrake's GUI application.
