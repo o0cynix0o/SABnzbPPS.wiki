@@ -1,5 +1,6 @@
-Getting Started
-Installing Dependencies
+h1 Getting Started
+
+h2 Installing Dependencies
 Download the project as a zip from GitHub:
 
 Go to the [GitHub project page](https://github.com/o0cynix0o/SABnzbPPS).
