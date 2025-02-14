@@ -3,12 +3,13 @@
 ### Installing Dependencies
 
 1. **Download the project as a zip from GitHub**:
-   - Go to the [GitHub project page](https://github.com/o0cynix0o/SABnzbPPS).
-   - Click on the "Code" button and select **Download ZIP**.
+   - Go to the [GitHub Release page](https://github.com/o0cynix0o/SABnzbPPS/releases/tag/PostProcess).
+   - Download the latest version.
    
 2. After downloading and extracting the ZIP, locate the **App** folder inside the extracted project files.
 
-3. **Download and place the required executables**:
+(Depreciated - Now included in latest release)
+3. **Download and place the required executables**: 
    - **HandBrakeCLI.exe**: Download from the [HandBrake CLI Download Page](https://handbrake.fr/downloads2.php).
    - **FFprobe.exe**: Download from the [FFmpeg Download Page](https://ffmpeg.org/download.html).
    - Place both executables inside the **App** folder.
