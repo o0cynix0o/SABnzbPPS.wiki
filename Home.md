@@ -86,7 +86,7 @@ You can easily trigger the batch scripts (Movies.bat or TVShows.bat) from the Wi
 
 ### Folder Structure
 
-The folder structure is maintained automatically when you download the project as a ZIP from GitHub. Here's what it will look like after extraction (Not including the .exe files):
+Here's what it will look like after extraction:
 
 ```
 Project Directory (SABnzbPPS)
