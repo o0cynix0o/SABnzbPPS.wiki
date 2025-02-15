@@ -1,5 +1,3 @@
-## Getting Started
-
 ### Installing Dependencies
 
 1. **Download the project as a zip from GitHub**:
