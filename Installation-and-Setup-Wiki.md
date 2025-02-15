@@ -91,7 +91,7 @@ Here's what it will look like after extraction:
 ```
 Project Directory (SABnzbPPS)
 │
-├── App/                        (HandBrakeCLI.exe and FFprobe.exe go here)
+├── App/                        (HandBrakeCLI.exe and FFprobe.exe are located here)
 │   └── HandBrakeCLI.exe        (Used by the script to reencode videos)
 │   └── FFPROBE.exe             (Used by the script to scan video files for resolution)
 ├── Presets/                    (HandBrake preset files go here)
