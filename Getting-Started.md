@@ -32,12 +32,12 @@ The scripts require API keys to interact with their respective services Sonarr f
      sonarr_api_key = "SONARR_API_KEY"
      radarr_api_key = "RADARR_API_KEY"
      ```
-   - Replace `"YOUR_SONARR_API_KEY"` with the API key you found for Sonarr, in scripts TVShows.py and Torrnets.py. and replace `"YOUR_RADARR_API_KEY"` with the API key you found for Radarr in scripts Movies.py, and Torrnets.py.
+   - Replace `"SONARR_API_KEY"` with the API key you found for Sonarr, in scripts TVShows.py and Torrnets.py. and replace `"RADARR_API_KEY"` with the API key you found for Radarr in scripts Movies.py, and Torrnets.py.
    - Save the changes to each script.
 
 With these steps, your scripts will be properly connected to Sonarr, Radarr, allowing for seamless post-processing of movies, TV shows, and torrents.
 
-### Setting up Donaloaders to work with the Batch files
+### Setting up Downloaders to work with the Batch files
 
 #### **qBittorrent**:
 
