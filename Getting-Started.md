@@ -75,7 +75,7 @@ You can easily trigger the batch scripts (Movies.bat or TVShows.bat) from the Wi
      - **TVShows.bat**: For processing TV show files.
      - **Shrink.bat**: For processing TV show files.
    - Right-click on the **Movies.bat** file in your project directory and select **Create Shortcut**. Do the same for **TVShows.bat** and for **Shrink.bat**.
-   - After creating the shortcuts, **rename** the shortcuts to `Movies`, `TVShows`, and 'Shrink' for easy ID of Function.
+   - After creating the shortcuts, **rename** the shortcuts to `Movies`, `TVShows`, and `Shrink` for easy ID of Function.
    - Move the renamed shortcuts to the **SendTo** folder. You can find the **SendTo** folder by pressing `Win + R` to open the Run dialog, then typing `shell:SendTo` and pressing Enter. This will open the folder containing the "Send To" shortcuts.
 
 2. **Using the Right-Click "Send To" Menu**:
