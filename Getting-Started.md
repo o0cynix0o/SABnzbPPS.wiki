@@ -29,8 +29,8 @@ The scripts require API keys to interact with their respective services Sonarr f
    - Open the relevant Python script (`Movies.py` for Radarr, `TVShows.py` for Sonarr, or `Torrents.py` for your torrent client).
    - Find the following lines in each script:
      ```python
-     sonarr_api_key = "YOUR_SONARR_API_KEY"
-     radarr_api_key = "YOUR_RADARR_API_KEY"
+     sonarr_api_key = "SONARR_API_KEY"
+     radarr_api_key = "RADARR_API_KEY"
      ```
    - Replace `"YOUR_SONARR_API_KEY"` with the API key you found for Sonarr, in scripts TVShows.py and Torrnets.py. and replace `"YOUR_RADARR_API_KEY"` with the API key you found for Radarr in scripts Movies.py, and Torrnets.py.
    - Save the changes to each script.
