@@ -7,6 +7,7 @@ This project is **Windows-only**. You must provide the required binaries in the 
   [HandBrake for Windows downloads](https://handbrake.fr/downloads.php)
 - **ffprobe.exe**: Download FFmpeg (Windows build), then copy `ffprobe.exe` into `App/`.  
   [FFmpeg downloads](https://ffmpeg.org/download.html)
+
 You don't need to install HandBrake for Windows, but you may choose to install it if you want to adjust or view preset settings using the HandBrake GUI. You can download it from the [HandBrake for Windows page](https://handbrake.fr/downloads.php).
 
 ## Folder Structure (Expected)
