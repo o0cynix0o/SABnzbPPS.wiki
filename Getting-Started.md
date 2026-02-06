@@ -1,113 +1,108 @@
-### Installing Dependencies
+# Getting Started (Windows Only)
 
-1. **Download the project as a zip from GitHub**:
-   - Go to the [GitHub Release page](https://github.com/o0cynix0o/SABnzbPPS/releases/tag/PostProcess).
-   - Download the latest version.
-   
-4. You don't need to install HandBrake for Windows, but you may choose to install it if you want to adjust or view preset settings using the HandBrake GUI. You can download it from the [HandBrake for Windows page](https://handbrake.fr/downloads.php).
+This project is **Windows-only**. The release bundle includes the required binaries in the `App` folder (`HandBrakeCLI.exe` and `ffprobe.exe`). You do not need to install anything else if you use the provided package.
+You don't need to install HandBrake for Windows, but you may choose to install it if you want to adjust or view preset settings using the HandBrake GUI. You can download it from the [HandBrake for Windows page](https://handbrake.fr/downloads.php).
 
-5. The **Presets** folder inside the project includes the required HandBrake presets for processing video files. You can modify these presets if needed by importing them into HandBrake's GUI application.
-
-6. The **ReEncodedFiles** directory is included in the zip and is set as the default output directory for processed files. This output directory will be used automatically for storing reencoded media files.
-
-### Setting up scripts for action
-
-The scripts require API keys to interact with their respective services Sonarr for TVShows, Radarr for Movies. Here’s how you can find and set the API keys in the corresponding Python scripts:
-
-1. **Find Your API Key**:
-   - **Sonarr**:
-     1. Go to your Sonarr instance, usually located at `http://localhost:8989` (or the address and port you configured).
-     2. In Sonarr, navigate to **Settings > General > Security**.
-     3. Find your **API Key** under the **Security** section.
-
-   - **Radarr**:
-     1. Go to your Radarr instance, usually located at `http://localhost:7878` (or the address and port you configured).
-     2. In Radarr, navigate to **Settings > General > Security**.
-     3. Find your **API Key** under the **Security** section.
-
-2. **Set Your API Key in the Python Scripts**:
-   - Open the relevant Python script (`Movies.py` for Radarr, `TVShows.py` for Sonarr, or `Torrents.py` for your torrent client).
-   - Find the following lines in each script:
-     ```python
-     sonarr_api_key = "SONARR_API_KEY"
-     radarr_api_key = "RADARR_API_KEY"
-     ```
-   - Replace `"SONARR_API_KEY"` with the API key you found for Sonarr, in scripts TVShows.py and Torrnets.py. and replace `"RADARR_API_KEY"` with the API key you found for Radarr in scripts Movies.py, and Torrnets.py.
-   - Save the changes to each script.
-
-With these steps, your scripts will be properly connected to Sonarr, Radarr, allowing for seamless post-processing of movies, TV shows, and torrents.
-
-### Setting up Downloaders to work with the Batch files
-
-#### **qBittorrent**:
-
-1. Create categories to match the scripts by doing the following**:
-   - Go to **Tools > Options > Downloads**.
-   - Under **Categories**, add categories **Movies** and **TVShows**. **These precise category names need to be used** as that's what the script is expecting.
-2. Set up the **Torrents.bat** file to run after downloading a torrent by configuring the **Run External Program** setting under **Tools > Options > Downloads**.
-   - In the **Run external program** field, set the path to **Torrents.bat** and pass the following parameters:
-      ```plaintext
-      "C:\path\to\project\Torrents.bat" "%F" "%L"
-      ```
-      Where `%F` is the file path and `%L` is the category of the torrent (e.g., "Movies" or "TVShow").
-  
-    
-Once set up, qBittorrent will pass the file path and category to **Torrents.bat**. The batch will create a file called **FilesToBeReencoded.txt** in the **TXT** folder and then trigger **Torrents.py** to process the file.
-
-#### **SABnzbd**:
-
-1. Open **SABnzbd** and go to **Config**.
-2. Navigate to the **Categories** section.
-3. Create categories like **Movies** and **TVShow**.
-   - For each category, set the corresponding **Post-Processing Script** to the batch file associated with the category.
-     - For **Movies**, set the Post-Processing Script to **Movies.bat**.
-     - For **TV Shows**, set the Post-Processing Script to **TVShows.bat**.
-4. When SABnzbd completes a download, it will automatically run the relevant `.bat` file, which triggers the Python scripts to process the downloaded file.
-   - Ensure that the **Movies** and **TVShows** catagories are correctly pointing to the correct .bat files to process the respective media types.
-
-### Setting Up and Manually Processing Files Using Right-Click "Send To" Menu
-
-You can easily trigger the batch scripts (Movies.bat or TVShows.bat) from the Windows right-click context menu using the **Send To** option. Follow these steps to set it up:
-
-1. **Create Shortcuts for the Batch Scripts**:
-   - First, create shortcuts for the batch scripts that correspond to the types of media you want to process:
-     - **Movies.bat**: For processing movie files.
-     - **TVShows.bat**: For processing TV show files.
-     - **Shrink.bat**: For processing TV show files.
-   - Right-click on the **Movies.bat** file in your project directory and select **Create Shortcut**. Do the same for **TVShows.bat** and for **Shrink.bat**.
-   - After creating the shortcuts, **rename** the shortcuts to `Movies`, `TVShows`, and `Shrink` for easy ID of Function.
-   - Move the renamed shortcuts to the **SendTo** folder. You can find the **SendTo** folder by pressing `Win + R` to open the Run dialog, then typing `shell:SendTo` and pressing Enter. This will open the folder containing the "Send To" shortcuts.
-
-2. **Using the Right-Click "Send To" Menu**:
-   - After completing the setup, you can right-click on any video file (either a movie or a TV show) in Windows Explorer.
-   - Choose **Send To**, then select either **Movies** or **TVShows** to trigger the corresponding script.
-   - The selected script will then run, reencoding the file and placing it in the designated output directory (**ReEncodedFiles**).
-
-### Folder Structure
-
-Here's what it will look like after extraction:
-
+## Folder Structure (Expected)
 ```
-Project Directory (SABnzbPPS)
-│
-├── App/                        (HandBrakeCLI.exe and FFprobe.exe are located here)
-│   └── HandBrakeCLI.exe        (Used by the script to reencode videos)
-│   └── FFPROBE.exe             (Used by the script to scan video files for resolution)
-├── LOGS/                       (Used by the scripts to store time stamped log files)
-├── Presets/                    (HandBrake preset files are located here)
-│   └── SuperShrink4K.json      (4K preset used by HandBrakeCLI)
-│   └── SuperShrinkHD.json      (HD preset used by HandBrakeCLI)
-├── ReEncodedFiles/             (Processed media files will be saved here)
-├── TXT/                        (Files used by the Python scripts to find the category and file path for the downloaded file)
-│   └── FilesToBeProcessed.txt  (List of files to be processed by the Torrents.py script)
-│   └── ShowsToBeProcessed.txt  (List of files to be processed by the TVShows.py script)
-│   └── MoviesToBeProcessed.txt (List of files to be processed by the Movies.py script)
-├── Movies.bat                  (Batch script for movie processing, passing file path and category to Python script)
-├── TVShows.bat                 (Batch script for TV show processing, passing file path and category to Python script)
-├── Torrents.bat                (Batch script for torrent processing, passing file path and category to Python script)
-├── Shrink.bat                  (Batch script for Manual processing, passing file path and category to Python script)
-└── TVShows.py                  (Main Python TV Show processing script)
-└── Movies.py                   (Main Python Movie processing script)
-└── Torrents.py                 (Main Python Torrent processing script)
-└── Shrink.py                   (Main Python Manual processing script)
+SABnzbPPS/
+  App/
+    HandBrakeCLI.exe
+    ffprobe.exe
+  Presets/
+    SuperShrinkHD.json
+    SuperShrink4K.json
+  TXT/
+    FilesToBeProcessed.txt
+    FilesToBeProcessed_v2.txt
+    MoviesToBeProcessed.txt
+    ShowsToBeProcessed.txt
+  Log/
+  ReEncodedFiles/
+  Movies.bat
+  Movies.py
+  TVShows.bat
+  TVShows.py
+  Torrent.bat
+  Torrents.py
+  Shrink.bat
+  Shrink.py
 ```
+
+## How It Works
+1. Download client triggers a `.bat` file on completion.
+2. The `.bat` file writes the file list into a TXT file in `TXT/`.
+3. The corresponding Python script reads that TXT file, probes the media, reencodes with HandBrake, and then triggers Sonarr or Radarr (if applicable).
+4. The reencoded files are written directly into `ReEncodedFiles/` (no subfolders).
+
+## Script Mapping
+- **SABnzbd (NZBs)**
+  - `Movies.bat` + `Movies.py`: Radarr imports
+  - `TVShows.bat` + `TVShows.py`: Sonarr imports
+- **qBittorrent (torrents)**
+  - `Torrent.bat` + `Torrents.py`: Handles both Movies and Shows based on category
+- **Manual**
+  - `Shrink.bat` + `Shrink.py`: Manual reencodes only (no API calls)
+
+## SABnzbd Setup (Movies/TV)
+SABnzbd already uses category to choose which post-processing script to run. That means:
+- `Movies.bat` and `TVShows.bat` **only read the first argument** (the final directory or file path)
+- They **do not** use category internally
+
+Recommended SAB post-processing scripts:
+- Category `Movies` → `Movies.bat`
+- Category `Shows` (or `TVShows`) → `TVShows.bat`
+
+Notes:
+- SAB passes extra arguments (job name, status, etc.) — the batch scripts ignore those by design.
+- The scripts recursively scan the final directory, so a full season folder works.
+
+## qBittorrent Setup (Torrents)
+Set qBittorrent → Options → Downloads → “Run external program on torrent completion” to:
+```
+"D:\Path\To\SABnzbPPS\Torrent.bat" "%F" "%L"
+```
+Where:
+- `%F` = content path (root folder for multifile torrents)
+- `%L` = category/label
+
+**Important:** `Torrents.py` currently expects categories **exactly**:
+- `Movies`
+- `Shows`
+
+If you use different category names in qBittorrent, update `API_MAPPING` in `Torrents.py`.
+
+## Manual Reencoding
+Drag and drop a file or folder onto `Shrink.bat`.
+- It writes paths into `TXT/FilesToBeProcessed_v2.txt`
+- `Shrink.py` reencodes everything it finds
+
+## Output
+All reencoded files are written directly to:
+```
+ReEncodedFiles\
+```
+Files are named `*_converted.mkv`.
+
+## Logs
+Runtime logs are written to:
+```
+Log\encode_log_YYYYMMDD_HHMMSS.txt
+```
+
+## Common Troubleshooting
+- **Nothing happens:** verify `HandBrakeCLI.exe` and `ffprobe.exe` are in `App/`.
+- **Wrong API called:** check the torrent category matches `Movies` or `Shows`.
+- **Files skipped:** check that file extensions are supported and that the paths exist.
+
+## Supported Extensions
+```
+.mp4 .mkv .mpg .mpeg .avi .webm .divx .m2ts .iso .m4v .ts
+```
+
+## Optional: Update Category Names
+If you want to use different qBittorrent categories, edit:
+```
+SABnzbPPS/Torrents.py
+```
+and update `API_MAPPING` keys to match your category strings.
