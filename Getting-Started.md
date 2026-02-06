@@ -1,4 +1,4 @@
-# Getting Started (Windows Only)
+# Getting Started
 
 This project is **Windows-only**. The release bundle includes the required binaries in the `App` folder (`HandBrakeCLI.exe` and `ffprobe.exe`). You do not need to install anything else if you use the provided package.
 You don't need to install HandBrake for Windows, but you may choose to install it if you want to adjust or view preset settings using the HandBrake GUI. You can download it from the [HandBrake for Windows page](https://handbrake.fr/downloads.php).
